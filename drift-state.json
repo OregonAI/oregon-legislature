@@ -1,14 +1,14 @@
 {
-  "generated_by": "corpus-detect-changes 1.36.4",
+  "generated_by": "corpus-detect-changes 1.38.0",
   "last_run": {
-    "date": "2026-11-01",
+    "date": "2026-12-02",
     "group_filter": null,
     "groups_in_scope": [
       "manifest"
     ],
     "mode": "seed",
     "red_reasons": [],
-    "toolkit_version": "1.36.4",
+    "toolkit_version": "1.38.0",
     "totals": {
       "accepted": 0,
       "archive_unreadable": 0,
@@ -29,8 +29,9 @@
       "group": "manifest",
       "had_baseline": true,
       "id": "odata-metadata",
+      "last_checked_at": "2026-12-02",
       "new": "",
-      "observed_at": "2026-11-01",
+      "observed_at": "2026-12-02",
       "old": "",
       "outcome": "unchanged",
       "seeded_at": null,
