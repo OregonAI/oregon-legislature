@@ -74,8 +74,8 @@ plugins:
   #
   # `_meta/embeddings/` is NOT this index. It holds a different, gitignored artifact: one vector
   # per MEASURE (BAAI/bge-m3 by default, rows.jsonl), built locally by
-  # src/build_measure_embeddings.py for the topic map and read only at build time (src/build_topic_map.py, the builder's --check,
-  # and the optional step in .github/workflows/pages.yml).
+  # src/build_measure_embeddings.py for the topic map and read only at build time
+  # (src/build_topic_map.py, the builder's --check, the optional step in .github/workflows/pages.yml).
   # The two share file names, so the image builds the search index OUTSIDE `_meta/`.
   # If the index is missing or was built with another model than the encoder serves, /healthz
   # answers 503 (the pod is not ready); it does not fall back to keyword-only.
