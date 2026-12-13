@@ -1,10 +1,11 @@
 """The image: the embeddings index is built in a build stage (oregon-legislature#70, corpus-toolkit#256).
 
 Stdlib only for imports (run with `python3 -m unittest discover -s tests`; one test also runs
-the Dockerfile's `sed`): CI installs nothing for these tests (the `image` job in ci.yml).
+the Dockerfile's `sed`): CI installs nothing for these tests (the `image-shape` job in ci.yml).
 
 These read the Dockerfile and the config as text. Nothing here builds an image; the proof
-that the lines work is a real `docker build`, recorded in the change that introduced them.
+that the lines work is a real `docker build`. This repo's change (#70) was proved natively
+without docker, and its Dockerfile lines are identical to corpus-template#57's, which was built.
 """
 import json
 import re
