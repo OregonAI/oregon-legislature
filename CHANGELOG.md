@@ -26,6 +26,18 @@ Repo-curation dates only — official effective dates live in frontmatter.
   simply not been regenerated after later measure ingests landed.
 
 ### Added
+- 2026-12-13 — The `Dockerfile` builds the semantic (vector) search index in the image build
+  (#70, corpus-toolkit#256). Stage 1 fetches the pinned static model
+  (`corpus-fetch-semantic-model`, checked against `_meta/semantic-model.manifest.json`) and builds
+  a chunk-level index (`corpus-build-semantic-index`) into `/embeddings`; the serving image copies
+  only that folder and sets `CORPUS_EMBEDDINGS_DIR`/`CORPUS_SEMANTIC_DIR`, and the build fails if
+  the index and the corpus disagree on document count. `_meta/corpus.yml` names `semantic_backend`,
+  `semantic_model` (`minishlab/potion-retrieval-32M`) and `semantic_model_revision`. Queries need
+  `CORPUS_SEMANTIC_ENCODER_URL` at run time; with the index missing or built with another model
+  than the encoder serves, `/healthz` answers 503. The measure-level topic-map artifact in
+  `_meta/embeddings` (`src/build_measure_embeddings.py`) is a different artifact and is untouched:
+  the search index is written outside `_meta/`. `tests/test_image.py` pins all of it and runs in
+  a new `image-shape` CI job. Same toolkit pin (v1.41.0).
 - 2026-07-26 — `src/ingest_measures.py` (PHASE5-MCP-SPEC.md step 4): the
   mirror pipeline. Fetches `Measures` (identity + CatchLine/MeasureSummary/
   RelatingTo(Full)) and `MeasureDocuments` for a session, both fully

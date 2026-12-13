@@ -59,3 +59,12 @@ jobs:
   # graph.json), so that gate reports a notice and moves on; STATUS.md and llms.txt are checked.
   template-gates:
     uses: OregonAI/corpus-toolkit/.github/workflows/template-gates.yml@v1
+
+  # The image's shape (the search index built in a Dockerfile stage, one toolkit pin site, the
+  # measure-level topic-map artifact left alone). Stdlib only: reads the Dockerfile and config as
+  # text, so nothing is installed. Scoped to test_image.py; tests/test_odata.py needs pytest.
+  image-shape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p 'test_image.py' -v
