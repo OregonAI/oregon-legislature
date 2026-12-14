@@ -31,9 +31,7 @@
 # (~131 MB) and model2vec (the `semantic-build` extra) stay behind, because queries are encoded
 # at run time by the shared encoder.
 #
-# It is written to /embeddings, NOT `_meta/embeddings`: that folder holds this corpus's other
-# artifact (one vector per measure, for the topic map, built by src/build_measure_embeddings.py),
-# which shares file names with the search index. .dockerignore keeps it out of the image.
+# It is written to /embeddings, outside the repo tree (see the COPY . . below).
 FROM python:3.12-slim AS embeddings
 RUN apt-get update && apt-get install -y --no-install-recommends git && \
     rm -rf /var/lib/apt/lists/*

@@ -6,6 +6,16 @@ Repo-curation dates only — official effective dates live in frontmatter.
 
 ## [Unreleased]
 
+### Removed
+- 2026-12-14 — The semantic topic map is retired (owner decision). Removed
+  `src/build_topic_map.py`, `src/build_measure_embeddings.py` (which only fed the map),
+  `viz/topic-map.html`, `requirements-embeddings.txt`, the "Semantic topic map" entry on the
+  published site's visualizations list, the topic-map staleness step in `pages.yml`, and the
+  `_meta/embeddings/` ignore entries. `/topic-map.html` on the published site no longer exists.
+  The semantic search index built in the image (`/embeddings`, #70) is a different artifact and
+  is unchanged. `tests/test_retired_viz.py` pins the removal and runs in the `image-shape`
+  job.
+
 ### Fixed
 - 2026-08-02 — **Un-stamped fabricated `last_verified`/`verified_by` on all
   6,137 content documents** (6,134 measures + 3 entity docs). Every stamp was
