@@ -167,31 +167,15 @@ class OneToolkitPinSite(unittest.TestCase):
             f"corpus-toolkit[semantic-build] @ git+https://github.com/OregonAI/corpus-toolkit@{tag}")
 
 
-class MeasureLevelArtifactIsLeftAlone(unittest.TestCase):
-    """This corpus keeps a DIFFERENT artifact in `_meta/embeddings` (one vector per measure,
-    `rows.jsonl`, built by src/build_measure_embeddings.py for the topic map). The search index
-    shares file names with it (`vectors.i8.npy`, `meta.json`), so building or serving it from
-    the same folder would overwrite or shadow the map's artifact."""
+class SearchIndexIsBuiltOutsideMeta(unittest.TestCase):
+    """The search index is built and served at /embeddings, outside the repo tree and `_meta/`."""
 
-    def test_the_search_index_is_built_and_served_outside_the_measure_artifact(self):
+    def test_the_search_index_is_built_and_served_outside_meta(self):
         text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
         code = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
-        # Nothing in the Dockerfile's instructions writes or points at _meta/embeddings.
         self.assertNotIn("_meta/embeddings", code)
         out = re.findall(r"--out\s+(\S+)", code)
         self.assertEqual(out, ["/embeddings"])
-
-    def test_the_topic_map_scripts_still_use_their_own_folder(self):
-        for name in ("build_measure_embeddings.py", "build_topic_map.py"):
-            body = (ROOT / "src" / name).read_text(encoding="utf-8")
-            self.assertRegex(body, r'"_meta/embeddings"', name)
-            self.assertNotIn("CORPUS_EMBEDDINGS_DIR", body, name)
-            self.assertNotIn("CORPUS_SEMANTIC_DIR", body, name)
-
-    def test_the_measure_artifact_stays_out_of_git_and_out_of_the_image(self):
-        for name in (".gitignore", ".dockerignore"):
-            lines = [ln.strip() for ln in (ROOT / name).read_text(encoding="utf-8").splitlines()]
-            self.assertIn("_meta/embeddings/", lines, name)
 
 
 if __name__ == "__main__":

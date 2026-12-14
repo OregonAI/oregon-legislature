@@ -26,8 +26,6 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 VIZZES = [
     ("Bill → statute citations", "bill-statute-citations.html",
      "Which ORS chapters the Legislature has been amending, by session."),
-    ("Semantic topic map", "topic-map.html",
-     "A 2-D projection of measure text: proximity means similar subject matter."),
 ]
 
 
