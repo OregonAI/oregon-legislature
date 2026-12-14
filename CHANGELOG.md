@@ -8,7 +8,7 @@ Repo-curation dates only — official effective dates live in frontmatter.
 
 ### Removed
 - 2026-12-14 — The semantic topic map is retired (owner decision). Removed
-  `src/build_topic_map.py`, `src/build_measure_embeddings.py` (its only consumer),
+  `src/build_topic_map.py`, `src/build_measure_embeddings.py` (which only fed the map),
   `viz/topic-map.html`, `requirements-embeddings.txt`, the "Semantic topic map" entry on the
   published site's visualizations list, the topic-map staleness step in `pages.yml`, and the
   `_meta/embeddings/` ignore entries. `/topic-map.html` on the published site no longer exists.

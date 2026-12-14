@@ -2,7 +2,9 @@
 test_image.py, so it runs in the same CI job without installing anything.
 
 Seams: the published site's page list (src/build_site.py VIZZES), the files in the repo, and
-the workflows. No module may import or name what was removed."""
+the workflows. No module may import or name what was removed. The text ban is deliberately
+broad: a future line that says "topic map" in an unrelated sense must reword or amend this
+test on purpose."""
 import ast
 import pathlib
 import re
@@ -19,7 +21,8 @@ NAMES = re.compile(r"topic[-_ ]map|build_measure_embeddings|requirements-embeddi
                    re.IGNORECASE)
 # History is allowed to name what it removed.
 SCAN = ["src", "tests", "viz", ".github", "Dockerfile", ".dockerignore", ".gitignore",
-        "README.md", "AGENTS.md", "llms.txt", "STATUS.md", "_meta/corpus.yml", "scripts"]
+        "README.md", "AGENTS.md", "llms.txt", "STATUS.md", "_meta/corpus.yml", "scripts",
+        "docs", "cookbook"]
 
 
 def _files():
@@ -43,7 +46,7 @@ class TopicMapIsRetired(unittest.TestCase):
         vizzes = next(n.value for n in tree.body if isinstance(n, ast.Assign)
                       and any(getattr(t, "id", "") == "VIZZES" for t in n.targets))
         files = [ast.literal_eval(e).__getitem__(1) for e in vizzes.elts]
-        self.assertEqual(files, ["bill-statute-citations.html"])
+        self.assertNotIn("topic-map.html", files)
 
     def test_nothing_names_the_removed_pieces(self):
         this = pathlib.Path(__file__).resolve()
