@@ -11,7 +11,8 @@ tests/
 # Consequence: that validator cannot run inside the container. It is a CI gate, run it there.
 _meta/snapshots/
 
-# Mounted at runtime from the host, not copied. The artifact is built out of band on a GPU
-# machine; a git-clone build cannot see it anyway (gitignored), and COPYing it would put
-# hundreds of MB of vectors into an image that reads them from a bind mount.
+# The measure-level artifact for the topic map (one vector per measure, built locally by
+# src/build_measure_embeddings.py) is not copied: nothing at serve time reads it. The SEARCH
+# index is a different artifact: the Dockerfile's first stage builds it from the documents the
+# image holds and serves it from /embeddings, outside this folder, so the two never share a path.
 _meta/embeddings/

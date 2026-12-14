@@ -59,16 +59,29 @@ content_roots:
   #   doc_type: "???"        # step 8 decision — see cookbook/README.md
 
 plugins:
-  # Vector search over the prebuilt embeddings artifact. The implementation is shared --
-  # corpus_toolkit.semantic.search -- rather than a per-repo copy, because eight copies of a
-  # loader do not stay identical and the details that drift are the expensive ones (the
-  # convert-once matmul, the dim probe that fails a mismatched model closed).
+  # Vector search over the embeddings index the IMAGE BUILD writes (oregon-legislature#70,
+  # corpus-toolkit#256). The implementation is shared -- corpus_toolkit.semantic.search --
+  # rather than a per-repo copy, because eight copies of a loader do not stay identical and the
+  # details that drift are the expensive ones (the convert-once matmul, the dim probe that fails
+  # a mismatched model closed).
   #
-  # `_meta/embeddings/` is gitignored and mounted at runtime: it is derived from the
-  # documents beside it, it needs a GPU to build, and it is far too large to commit. If the
-  # mount is missing the server does NOT fail -- available() returns False and search_corpus
-  # serves keyword-only, silently. That is the documented sharp edge, so the compose
-  # healthcheck asserts availability rather than trusting a green container.
+  # The Dockerfile's first stage fetches the model pinned below (checked against
+  # _meta/semantic-model.manifest.json), builds a CHUNK-level index from the documents the image
+  # holds, and leaves it at /embeddings (CORPUS_EMBEDDINGS_DIR). Queries are encoded by the shared
+  # encoder (CORPUS_SEMANTIC_ENCODER_URL), so the serving image holds neither the model nor
+  # model2vec. To change the model: change all three keys and regenerate the manifest
+  # (corpus-toolkit docs/semantic.md).
+  #
+  # `_meta/embeddings/` is NOT this index. It holds a different, gitignored artifact: one vector
+  # per MEASURE (BAAI/bge-m3 by default, rows.jsonl), built locally by
+  # src/build_measure_embeddings.py for the topic map and read only at build time
+  # (src/build_topic_map.py, the builder's --check, the optional step in .github/workflows/pages.yml).
+  # The two share file names, so the image builds the search index OUTSIDE `_meta/`.
+  # If the index is missing or was built with another model than the encoder serves, /healthz
+  # answers 503 (the pod is not ready); it does not fall back to keyword-only.
+  semantic_backend: "model2vec"
+  semantic_model: "minishlab/potion-retrieval-32M"
+  semantic_model_revision: "6fc8051fab2a1e0ee76689cf08c853792ac285e7"
   semantic_search_module: "corpus_toolkit.semantic.search"
   # Step 5 (R6), finally real (oregon-legislature#10): "HB 2049", the session-qualified
   # form, and raw measure ids. The bare form fans candidates across all known sessions,
