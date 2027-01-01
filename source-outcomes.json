@@ -3,11 +3,11 @@
   "groups": {
     "manifest": {
       "archive_unreadable": 0,
-      "changed": 0,
+      "changed": 1,
       "checked": 1,
       "fetch_failed": 0,
       "no_baseline": 0,
-      "unchanged": 1,
+      "unchanged": 0,
       "unreadable_json": 0,
       "watch_path_missing": 0
     }
@@ -22,17 +22,17 @@
       "group": "manifest",
       "had_baseline": true,
       "id": "odata-metadata",
-      "outcome": "unchanged",
+      "outcome": "changed",
       "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/$metadata"
     }
   ],
   "totals": {
     "archive_unreadable": 0,
-    "changed": 0,
+    "changed": 1,
     "fetch_failed": 0,
     "no_baseline": 0,
     "total": 1,
-    "unchanged": 1,
+    "unchanged": 0,
     "unreadable_json": 0,
     "watch_path_missing": 0
   }
