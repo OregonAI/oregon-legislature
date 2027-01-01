@@ -1,22 +1,22 @@
 {
-  "generated_by": "corpus-detect-changes 1.38.0",
+  "generated_by": "corpus-detect-changes 1.42.1",
   "last_run": {
-    "date": "2026-12-02",
+    "date": "2027-01-01",
     "group_filter": null,
     "groups_in_scope": [
       "manifest"
     ],
     "mode": "seed",
     "red_reasons": [],
-    "toolkit_version": "1.38.0",
+    "toolkit_version": "1.42.1",
     "totals": {
       "accepted": 0,
       "archive_unreadable": 0,
-      "changed": 0,
+      "changed": 1,
       "fetch_failed": 0,
       "seeded": 0,
       "total": 1,
-      "unchanged": 1,
+      "unchanged": 0,
       "unreadable_json": 0,
       "watch_path_missing": 0
     }
@@ -25,15 +25,15 @@
   "sources": [
     {
       "accepted_at": null,
-      "first_changed_at": null,
+      "first_changed_at": "2027-01-01",
       "group": "manifest",
       "had_baseline": true,
       "id": "odata-metadata",
-      "last_checked_at": "2026-12-02",
-      "new": "",
-      "observed_at": "2026-12-02",
-      "old": "",
-      "outcome": "unchanged",
+      "last_checked_at": "2027-01-01",
+      "new": "ebd552f79dae1b1d8a79db141f0e8764755ba79704369a49b98e6f43bccfd594",
+      "observed_at": "2027-01-01",
+      "old": "cce459250b2cb0b03e3696fe1bf323be171c9fede73ba0c81bb4202fb3281826",
+      "outcome": "changed",
       "seeded_at": null,
       "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/$metadata"
     }
